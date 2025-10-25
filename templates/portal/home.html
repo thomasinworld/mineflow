@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header>
+    <h1>⛏️ Start Mining in Minutes</h1>
+    <p>The easiest way to mine Ycash (YEC) with your GPU. No complex configuration needed.</p>
+</header>
+
+<div style="text-align: center; margin-bottom: 50px;">
+    <a href="{% url 'portal:setup' %}" class="btn btn-large">⛏️ Get Started Now →</a>
+    <p style="margin-top: 15px; color: var(--gray);">No account required • Free download • 1% transparent dev fee</p>
+</div>
+
+<div class="feature-grid">
+    <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Super Easy Setup</h3>
+        <p>Enter your wallet, download, and start mining. That's it!</p>
+    </div>
+    
+    <div class="feature">
+        <div class="feature-icon">✨</div>
+        <h3>Auto-Install</h3>
+        <p>lolMiner automatically downloads and installs. Zero manual setup!</p>
+    </div>
+    
+    <div class="feature">
+        <div class="feature-icon">💎</div>
+        <h3>1% Dev Fee</h3>
+        <p>Transparent and fair. 99% of mining time goes to you.</p>
+    </div>
+    
+    <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <h3>Auto-Restart</h3>
+        <p>Automatically restarts if the miner crashes. Set it and forget it.</p>
+    </div>
+    
+    <div class="feature">
+        <div class="feature-icon">☁️</div>
+        <h3>Cloud GPU Ready</h3>
+        <p>Works perfectly with Vast.ai, RunPod, and other cloud GPU services.</p>
+    </div>
+</div>
+
+<div style="margin-top: 60px;">
+    <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary-dark); font-size: 2.2em;">How It Works</h2>
+    
+    <div style="max-width: 800px; margin: 0 auto;">
+        <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 30px;">
+            <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.5em; font-weight: bold; box-shadow: 0 4px 12px var(--shadow);">1</div>
+            <div>
+                <h3 style="margin-bottom: 10px; color: var(--dark);">Enter Your Wallet</h3>
+                <p style="color: var(--gray);">Provide your YEC wallet address where you want to receive your mining rewards.</p>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 30px;">
+            <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.5em; font-weight: bold; box-shadow: 0 4px 12px var(--shadow);">2</div>
+            <div>
+                <h3 style="margin-bottom: 10px; color: var(--dark);">Download Your Package</h3>
+                <p style="color: var(--gray);">Get a customized mining package with everything configured for your wallet.</p>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 20px; align-items: flex-start;">
+            <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.5em; font-weight: bold; box-shadow: 0 4px 12px var(--shadow);">3</div>
+            <div>
+                <h3 style="margin-bottom: 10px; color: var(--dark);">Start Mining!</h3>
+                <p style="color: var(--gray);">Run the start script and watch your miner work. That's it! lolMiner auto-downloads if needed. ✨</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 60px; padding: 40px; background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border-radius: 20px; border: 2px solid var(--secondary);">
+    <h2 style="text-align: center; margin-bottom: 25px; color: var(--primary-dark); font-size: 2em;">Supported Coins</h2>
+    <div style="text-align: center;">
+        {% for coin in supported_coins %}
+        <span style="display: inline-block; padding: 12px 24px; background: white; border-radius: 25px; margin: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-weight: 600; color: var(--dark); border: 2px solid var(--primary-light);">⛏️ {{ coin }}</span>
+        {% endfor %}
+    </div>
+    <p style="text-align: center; margin-top: 20px; color: var(--gray); font-weight: 500;">More coins coming soon!</p>
+</div>
+
+<div style="text-align: center; margin-top: 60px; padding: 50px 30px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 20px; color: white;">
+    <h2 style="margin-bottom: 20px; font-size: 2.5em;">Ready to Start Mining?</h2>
+    <p style="margin-bottom: 35px; font-size: 1.2em; opacity: 0.95;">Join miners already using MineFlow</p>
+    <a href="{% url 'portal:setup' %}" class="btn btn-large" style="background: white; color: var(--primary); font-weight: 700;">⛏️ Setup Your Miner Now →</a>
+</div>
+{% endblock %}
+

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Mining Stats ⛏️ - MineFlow{% endblock %}
+
+{% block content %}
+<header>
+    <h1>📊 Mining Statistics</h1>
+    <p>See who's mining with MineFlow</p>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; margin-bottom: 50px;">
+    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 40px; border-radius: 15px; text-align: center; color: white; box-shadow: 0 8px 25px var(--shadow);">
+        <div style="font-size: 3.5em; font-weight: bold; margin-bottom: 10px;">{{ total_downloads }}</div>
+        <div style="font-size: 1.3em; opacity: 0.95;">Total Downloads</div>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); padding: 40px; border-radius: 15px; text-align: center; color: var(--dark); box-shadow: 0 8px 25px rgba(251, 191, 36, 0.2);">
+        <div style="font-size: 3.5em; font-weight: bold; margin-bottom: 10px;">1</div>
+        <div style="font-size: 1.3em;">Supported Coins</div>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%); padding: 40px; border-radius: 15px; text-align: center; color: var(--dark); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);">
+        <div style="font-size: 3.5em; font-weight: bold; margin-bottom: 10px;">1%</div>
+        <div style="font-size: 1.3em;">Dev Fee</div>
+    </div>
+</div>
+
+{% if downloads %}
+<h3 style="color: var(--primary-dark); margin-bottom: 25px; font-size: 1.8em; font-weight: 600;">⛏️ Recent Downloads</h3>
+<div style="overflow-x: auto;">
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Wallet Address</th>
+                <th>Worker Name</th>
+                <th>Pool</th>
+                <th>Download Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for download in downloads %}
+            <tr>
+                <td>{{ download.wallet_address|slice:":15" }}...</td>
+                <td>{{ download.worker_name }}</td>
+                <td>{{ download.pool_url|slice:":30" }}...</td>
+                <td>{{ download.download_timestamp|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div style="text-align: center; padding: 70px 20px; background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border-radius: 20px; border: 2px solid var(--secondary);">
+    <div style="font-size: 4em; margin-bottom: 25px;">⛏️</div>
+    <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 1.8em; font-weight: 600;">No downloads yet</h3>
+    <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.1em;">Be the first to start mining with MineFlow!</p>
+    <a href="{% url 'portal:setup' %}" class="btn btn-large">⛏️ Setup Your Miner</a>
+</div>
+{% endif %}
+
+<div style="margin-top: 60px; padding: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 20px; color: white; box-shadow: 0 10px 40px var(--shadow);">
+    <h3 style="margin-bottom: 20px; font-size: 1.8em;">💎 Why MineFlow?</h3>
+    <p style="margin-bottom: 15px; font-size: 1.05em; line-height: 1.7; opacity: 0.95;">
+        MineFlow makes GPU mining accessible to everyone. No complex configuration, no technical knowledge required.
+        Just enter your wallet and start mining in minutes.
+    </p>
+    <p style="font-size: 1.05em; line-height: 1.7; opacity: 0.95;">
+        Our transparent 1% dev fee ensures continued development and support. You get 99% of your mining rewards,
+        while supporting the tool that makes it all easy.
+    </p>
+</div>
+{% endblock %}
+
